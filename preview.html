@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebinarHub - Educational Webinars Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #7c3aed;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        header {
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo-emoji {
+            font-size: 1.75rem;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            flex: 1;
+            margin: 0 2rem;
+        }
+
+        .nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .live-section {
+            background-color: rgba(239, 68, 68, 0.05);
+            border-top: 2px solid #ef4444;
+            border-bottom: 2px solid #ef4444;
+            padding: 3rem 0;
+            margin: 2rem 0;
+        }
+
+        .live-section h2 {
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .webinars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .webinar-card {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .webinar-card:hover {
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .thumbnail {
+            font-size: 3rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-danger {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .webinar-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .webinar-card p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .card-info {
+            background-color: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+        }
+
+        .info-label {
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .card-actions .btn {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            text-align: center;
+        }
+
+        .features-section {
+            background-color: var(--bg-secondary);
+            padding: 3rem 0;
+        }
+
+        .features-section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .cta-section h2 {
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        footer {
+            background-color: var(--text-primary);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #d1d5db;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-decoration: none;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .webinars-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-emoji">🎓</span>
+                    <span>WebinarHub</span>
+                </div>
+                <nav class="nav">
+                    <a href="#home">Home</a>
+                    <a href="#browse">Browse Webinars</a>
+                    <a href="#features">Features</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn btn-outline">Login</button>
+                    <button class="btn btn-primary">Register</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>🎓 Welcome to WebinarHub</h1>
+            <p>Your premier platform for hosting and attending educational webinars and workshops online. Learn from industry experts, interact live, and access course materials anytime.</p>
+            <div class="hero-actions">
+                <button class="btn btn-primary">Get Started</button>
+                <button class="btn btn-outline" style="border-color: white; color: white;">Sign In</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Webinars -->
+    <section class="live-section">
+        <div class="container">
+            <h2>🔴 Live Now</h2>
+            <div class="webinars-grid">
+                <div class="webinar-card">
+                    <div class="card-header">
+                        <div class="thumbnail">🐳</div>
+                        <div>
+                            <span class="badge badge-danger">🔴 LIVE NOW</span>
+                            <div>DevOps</div>
+                        </div>
+                    </div>
+                    <h3>DevOps Best Practices</h3>
+                    <p>Learn modern DevOps practices, CI/CD pipelines, and containerization.</p>
+                    <div class="card-info">
+                        <div class="info-item">
+                            <span class="info-label">Instructor:</span>
+                            <span>Dr. Sarah Johnson</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Duration:</span>
+                            <span>90 minutes</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Registrations:</span>
+                            <span>65/70</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-outline">View Details</button>
+                        <button class="btn btn-primary">Join Stream</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Webinars -->
+    <section style="padding: 3rem 0;">
+        <div class="container">
+            <h2 style="margin-bottom: 2rem;">Upcoming Webinars</h2>
+            <div class="webinars-grid">
+                <div class="webinar-card">
+                    <div class="card-header">
+                        <div class="thumbnail">🌐</div>
+                        <div>
+                            <span class="badge">UPCOMING</span>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Web Development</div>
+                        </div>
+                    </div>
+                    <h3>Introduction to Web Development</h3>
+                    <p>Learn the fundamentals of modern web development including HTML, CSS, and JavaScript.</p>
+                    <div class="card-info">
+                        <div class="info-item">
+                            <span class="info-label">Instructor:</span>
+                            <span>Dr. Sarah Johnson</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Duration:</span>
+                            <span>90 minutes</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Registrations:</span>
+                            <span>45/100</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-outline">View Details</button>
+                        <button class="btn btn-primary">Register</button>
+                    </div>
+                </div>
+
+                <div class="webinar-card">
+                    <div class="card-header">
+                        <div class="thumbnail">⚛️</div>
+                        <div>
+                            <span class="badge">UPCOMING</span>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">React</div>
+                        </div>
+                    </div>
+                    <h3>Advanced React Patterns</h3>
+                    <p>Master advanced React patterns and best practices for building scalable applications.</p>
+                    <div class="card-info">
+                        <div class="info-item">
+                            <span class="info-label">Instructor:</span>
+                            <span>Dr. Sarah Johnson</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Duration:</span>
+                            <span>120 minutes</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Registrations:</span>
+                            <span>62/80</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-outline">View Details</button>
+                        <button class="btn btn-primary">Register</button>
+                    </div>
+                </div>
+
+                <div class="webinar-card">
+                    <div class="card-header">
+                        <div class="thumbnail">☁️</div>
+                        <div>
+                            <span class="badge">UPCOMING</span>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Cloud</div>
+                        </div>
+                    </div>
+                    <h3>Cloud Architecture Fundamentals</h3>
+                    <p>Understanding cloud architecture, scalability, and deployment strategies.</p>
+                    <div class="card-info">
+                        <div class="info-item">
+                            <span class="info-label">Instructor:</span>
+                            <span>Dr. Sarah Johnson</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Duration:</span>
+                            <span>150 minutes</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Registrations:</span>
+                            <span>88/120</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-outline">View Details</button>
+                        <button class="btn btn-primary">Register</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2>Why Choose WebinarHub?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📺 Live Streaming</h3>
+                    <p>Stream high-quality webinars with interactive features including Q&A, polls, and chat.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📚 Learning Resources</h3>
+                    <p>Access presentation slides, recordings, and supplementary materials for every webinar.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎯 Easy Registration</h3>
+                    <p>Simple registration process with confirmation emails and calendar integration.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🏆 Certificates</h3>
+                    <p>Earn certificates of completion for attended webinars and share them with your network.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Analytics</h3>
+                    <p>Track attendance and engagement metrics to measure the success of your webinars.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔐 Secure Platform</h3>
+                    <p>Enterprise-grade security with data encryption and privacy compliance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Start Learning?</h2>
+            <p>Join thousands of learners attending webinars on WebinarHub today.</p>
+            <button class="btn btn-primary" style="background-color: white; color: var(--primary-color);">Sign Up Now</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About WebinarHub</h4>
+                    <p>Your premier platform for hosting and attending educational webinars and workshops online.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <a href="#">Live Streaming</a>
+                    <a href="#">Easy Registration</a>
+                    <a href="#">Resources Library</a>
+                    <a href="#">Certificates</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Documentation</a>
+                    <a href="#">FAQ</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 WebinarHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
